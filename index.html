@@ -160,14 +160,14 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:0 16px 24px}
 <div id="lightbox"><img id="lightboxImg" alt=""></div>
 
 <script>
-/* ============ FIREBASE (mismo proyecto que Forja) ============ */
+/* ============ FIREBASE (proyecto Cobranza BAZ) ============ */
 const firebaseConfig = {
-  apiKey: "AIzaSyArQ-5tDRp4zMo4KDAEXdCLYvYDRHofow8",
-  authDomain: "forja-9c65f.firebaseapp.com",
-  projectId: "forja-9c65f",
-  storageBucket: "forja-9c65f.firebasestorage.app",
-  messagingSenderId: "314442126293",
-  appId: "1:314442126293:web:60715eb5ac181127d3635c"
+  apiKey: "AIzaSyDqmJkehG6N7h7xX4gHk1R27zUBMI1s5lI",
+  authDomain: "cobranza-baz.firebaseapp.com",
+  projectId: "cobranza-baz",
+  storageBucket: "cobranza-baz.firebasestorage.app",
+  messagingSenderId: "579998921293",
+  appId: "1:579998921293:web:3868fd3a7a767eec9fe204"
 };
 let FB_ON=false, fbAuth=null, fbDB=null, fbUser=null, displayName='';
 try{ if(window.firebase){ firebase.initializeApp(firebaseConfig); fbAuth=firebase.auth(); fbDB=firebase.firestore(); FB_ON=true; } }catch(e){ FB_ON=false; }
