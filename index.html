@@ -87,6 +87,45 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:0 16px 24px}
 #lightbox.on{display:grid}
 #lightbox img{max-width:100%;max-height:100%;border-radius:8px}
 @media(max-width:640px){.top h1{font-size:22px}}
+/* ===== MODO ESTUDIO ===== */
+.modo-tabs{max-width:820px;margin:14px auto 0;padding:0 16px;display:flex;gap:8px}
+.modo-tabs button{flex:1;padding:11px;border-radius:10px;font-weight:700;font-size:15px;background:var(--card);color:var(--muted2);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.modo-tabs button.active{background:linear-gradient(135deg,#F0621B,#C74A0E);color:#fff}
+.st-stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.st-chip{flex:1;min-width:90px;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.st-chip .n{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:700;color:var(--text)}
+.st-chip .l{font-size:11.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.st-modes{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.st-modes button{flex:1;min-width:130px;padding:11px;border-radius:10px;font-weight:700;font-size:14px;border:1.5px solid var(--line2);background:var(--input);color:var(--label)}
+.st-modes button.active{border-color:#F0621B;color:#F0621B}
+.flash-wrap{perspective:1200px;margin-bottom:12px}
+.flash{position:relative;width:100%;min-height:230px;transform-style:preserve-3d;transition:transform .5s;cursor:pointer}
+.flash.volteada{transform:rotateY(180deg)}
+.flash-cara{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:auto}
+.flash-frente{background:linear-gradient(135deg,#F0621B,#C74A0E);color:#fff}
+.flash-frente .tema{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.flash-frente .hint{font-size:12.5px;opacity:.85;margin-top:10px}
+.flash-atras{background:var(--input);border:1.5px solid var(--line);color:var(--text);transform:rotateY(180deg);justify-content:flex-start;text-align:left}
+.flash-atras .cuerpo{font-size:14.5px;line-height:1.55;white-space:pre-wrap;width:100%}
+.flash-atras img{width:100%;max-height:220px;object-fit:contain;border-radius:8px;margin-top:8px}
+.flash-nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.flash-nav .prog{color:var(--muted);font-weight:600;font-size:13.5px;margin-right:auto}
+.btn-ok{border-radius:10px;padding:11px 18px;font-weight:700;font-size:14px;background:#3BA66B;color:#fff}
+.btn-no{border-radius:10px;padding:11px 18px;font-weight:700;font-size:14px;background:#B3261E;color:#fff}
+.quiz-preg{font-size:15.5px;line-height:1.55;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px;white-space:pre-wrap;max-height:220px;overflow:auto}
+.quiz-opts{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.quiz-opts button{text-align:left;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line2);background:var(--input);color:var(--text);font-size:14.5px;font-weight:600}
+.quiz-opts button.bien{border-color:#3BA66B;background:rgba(59,166,107,.14);color:#3BA66B}
+.quiz-opts button.mal{border-color:#B3261E;background:rgba(179,38,30,.12);color:#B3261E}
+.quiz-score{display:flex;gap:14px;font-weight:700;color:var(--muted2);font-size:14px;margin-bottom:6px}
+.claude-box{border:1.5px dashed #F0621B;border-radius:12px;padding:14px;margin-top:4px}
+.claude-box h4{margin:0 0 4px;font-family:'Barlow Condensed',sans-serif;font-size:18px;text-transform:uppercase;letter-spacing:.5px;color:var(--text)}
+.claude-box p{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.claude-acc{display:flex;gap:8px;flex-wrap:wrap}
+.btn-claude{border-radius:10px;padding:10px 14px;font-weight:700;font-size:13.5px;background:var(--dark-btn);color:#fff}
+.btn-claude.mini{padding:5px 12px;font-size:13px;font-weight:500;border-radius:8px}
+.st-vacio{color:var(--muted);font-size:14px;padding:14px 0;text-align:center}
+
 </style>
 <script>try{var _tm=localStorage.getItem('registro-tema');if(_tm)document.documentElement.setAttribute('data-theme',_tm);}catch(e){}</script>
 </head>
@@ -130,7 +169,12 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:0 16px 24px}
       <button class="out" id="logout" style="margin-left:8px">Cerrar sesión</button>
     </div>
   </header>
+  <div class="modo-tabs">
+    <button id="tabNotas" class="active">📝 Notas</button>
+    <button id="tabEstudio">🎓 Estudiar</button>
+  </div>
   <main>
+   <div id="secNotas">
     <section class="card">
       <h3 id="formTitulo">Nueva nota</h3>
       <label class="campo"><span>Tema</span><input id="inTema" placeholder="Título o asunto de la nota"></label>
@@ -153,6 +197,33 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:0 16px 24px}
       </div>
       <div id="lista"></div>
     </section>
+   </div>
+
+   <div id="secEstudio" class="hidden">
+    <section class="card">
+      <h3>Modo estudio</h3>
+      <div class="st-stats">
+        <div class="st-chip"><div class="n" id="stTotal">0</div><div class="l">Notas</div></div>
+        <div class="st-chip"><div class="n" id="stDom">0</div><div class="l">Dominadas</div></div>
+        <div class="st-chip"><div class="n" id="stRep">0</div><div class="l">Por repasar</div></div>
+      </div>
+      <div class="st-modes">
+        <button id="mFlash" class="active">🃏 Flashcards</button>
+        <button id="mQuiz">⚡ Quiz automático</button>
+      </div>
+      <div id="zonaFlash"></div>
+      <div id="zonaQuiz" class="hidden"></div>
+    </section>
+    <section class="card claude-box">
+      <h4>🤖 Estudiar con Claude</h4>
+      <p>Se abre un chat con Claude ya cargado con tu material. Úsalo todo lo que quieras.</p>
+      <div class="claude-acc">
+        <button class="btn-claude" id="clExplica">Explícame esta tarjeta</button>
+        <button class="btn-claude" id="clExamen">Hazme un examen completo</button>
+        <button class="btn-claude" id="clCaso">Simulacro de llamada 📞</button>
+      </div>
+    </section>
+   </div>
   </main>
   <footer>Tus notas se guardan en la nube y sincronizan en todos tus dispositivos.<br>© 2026 Christian Rojas · Todos los derechos reservados.</footer>
 </div>
@@ -239,10 +310,11 @@ function renderLista(){
     li.innerHTML='<div class="nota-top"><span class="nota-tema">'+(esc(n.tema)||'(sin tema)')+'</span><span class="nota-fecha">'+fecha(n.creado)+'</span></div>'+
       (n.cuerpo?'<p class="nota-cuerpo">'+esc(n.cuerpo)+'</p>':'')+
       (imgs?'<div class="nota-imgs">'+imgs+'</div>':'')+
-      '<div class="nota-acc"><button class="btn-mini" data-edit="'+n.id+'">Editar</button><button class="btn-mini" data-del="'+n.id+'" style="color:#B3261E;border-color:#B3261E">Borrar</button></div>';
+      '<div class="nota-acc"><button class="btn-mini" data-edit="'+n.id+'">Editar</button><button class="btn-mini" data-del="'+n.id+'" style="color:#B3261E;border-color:#B3261E">Borrar</button><button class="btn-claude mini" data-cl="'+n.id+'">🤖 Claude</button></div>';
     li.querySelectorAll('[data-img]').forEach(im=>im.onclick=()=>verImg(n.imagenes[+im.dataset.img]));
     li.querySelector('[data-edit]').onclick=()=>editar(n.id);
     li.querySelector('[data-del]').onclick=()=>borrar(n.id);
+    li.querySelector('[data-cl]').onclick=()=>window.claudeDesdeNota(n.id);
     ul.appendChild(li);
   });
   box.innerHTML=''; box.appendChild(ul);
@@ -319,6 +391,146 @@ if(FB_ON){
   $('doLogin').onclick=$('doReg').onclick=()=>{ localLoad(); $('gate').classList.add('hidden'); $('app').classList.remove('hidden'); limpiarForm(); renderLista(); };
   $('logout').onclick=()=>{ $('app').classList.add('hidden'); $('gate').classList.remove('hidden'); };
 }
+
+/* ============ MODO ESTUDIO ============ */
+(function(){
+  const el=id=>document.getElementById(id);
+  let stCards=[], stIdx=0, stModo='flash';
+  let qzActual=null, qzOk=0, qzTot=0, qzRacha=0, qzBloqueado=false;
+
+  /* --- Tabs Notas / Estudiar --- */
+  el('tabNotas').onclick=()=>{ setTab('notas'); };
+  el('tabEstudio').onclick=()=>{ setTab('estudio'); stArrancar(); };
+  function setTab(t){
+    el('tabNotas').classList.toggle('active',t==='notas');
+    el('tabEstudio').classList.toggle('active',t==='estudio');
+    el('secNotas').classList.toggle('hidden',t!=='notas');
+    el('secEstudio').classList.toggle('hidden',t!=='estudio');
+  }
+
+  /* --- Dominio por nota (se guarda dentro de la nota y sube a Firestore) --- */
+  function dom(n){ if(!n.estudio) n.estudio={ok:0,fail:0}; return n.estudio; }
+  function peso(n){ const d=dom(n); return 1 + d.fail*2 - Math.min(d.ok,3)*0.3; } // falladas pesan más
+  function esDominada(n){ const d=dom(n); return d.ok>=3 && d.ok>d.fail; }
+  async function calificar(n,acierto){
+    const d=dom(n); if(acierto) d.ok++; else d.fail++;
+    localSave(); try{ await cloudSet(n); }catch(e){}
+    stStats();
+  }
+
+  /* --- Barajar ponderado: las débiles salen más --- */
+  function mazo(){
+    const src=notas.filter(n=>(n.tema||'').trim()||(n.cuerpo||'').trim());
+    const bolsa=[];
+    src.forEach(n=>{ const w=Math.max(1,Math.round(peso(n))); for(let i=0;i<w;i++) bolsa.push(n); });
+    const vistos=new Set(), out=[];
+    while(bolsa.length && out.length<src.length){
+      const i=Math.floor(Math.random()*bolsa.length);
+      const n=bolsa.splice(i,1)[0];
+      if(!vistos.has(n.id)){ vistos.add(n.id); out.push(n); }
+    }
+    return out;
+  }
+
+  function stArrancar(){ stStats(); stCards=mazo(); stIdx=0; if(stModo==='flash') flashRender(); else qzNueva(); }
+
+  function stStats(){
+    const src=notas.filter(n=>(n.tema||'').trim()||(n.cuerpo||'').trim());
+    el('stTotal').textContent=src.length;
+    el('stDom').textContent=src.filter(esDominada).length;
+    el('stRep').textContent=src.filter(n=>dom(n).fail>dom(n).ok).length;
+  }
+
+  /* --- Modos --- */
+  el('mFlash').onclick=()=>{ stModo='flash'; modoUI(); flashRender(); };
+  el('mQuiz').onclick=()=>{ stModo='quiz'; modoUI(); qzOk=0; qzTot=0; qzRacha=0; qzNueva(); };
+  function modoUI(){
+    el('mFlash').classList.toggle('active',stModo==='flash');
+    el('mQuiz').classList.toggle('active',stModo==='quiz');
+    el('zonaFlash').classList.toggle('hidden',stModo!=='flash');
+    el('zonaQuiz').classList.toggle('hidden',stModo!=='quiz');
+  }
+
+  /* --- Flashcards --- */
+  function flashRender(){
+    const z=el('zonaFlash');
+    if(!stCards.length){ z.innerHTML='<p class="st-vacio">Aún no hay notas para estudiar. Agrega notas en la pestaña Notas.</p>'; return; }
+    if(stIdx>=stCards.length){ stCards=mazo(); stIdx=0; }
+    const n=stCards[stIdx];
+    const imgs=(n.imagenes||[]).slice(0,2).map(s=>'<img src="'+s+'">').join('');
+    z.innerHTML=
+      '<div class="flash-wrap"><div class="flash" id="flashCard">'+
+        '<div class="flash-cara flash-frente"><div class="tema">'+(esc(n.tema)||'(sin tema)')+'</div><div class="hint">Di la respuesta en voz alta y toca para voltear</div></div>'+
+        '<div class="flash-cara flash-atras"><div class="cuerpo">'+(esc(n.cuerpo)||'(sin contenido)')+'</div>'+imgs+'</div>'+
+      '</div></div>'+
+      '<div class="flash-nav">'+
+        '<span class="prog">'+(stIdx+1)+' / '+stCards.length+'</span>'+
+        '<button class="btn-no" id="fNo">✗ Repasar</button>'+
+        '<button class="btn-ok" id="fOk">✓ Me la sé</button>'+
+      '</div>';
+    el('flashCard').onclick=()=>el('flashCard').classList.toggle('volteada');
+    el('fOk').onclick=()=>{ calificar(n,true); stIdx++; flashRender(); };
+    el('fNo').onclick=()=>{ calificar(n,false); stIdx++; flashRender(); };
+    claudeNota(n);
+  }
+
+  /* --- Quiz automático (¿de qué tema es este contenido?) --- */
+  function qzNueva(){
+    const z=el('zonaQuiz');
+    const src=notas.filter(n=>(n.tema||'').trim()&&(n.cuerpo||'').trim());
+    if(src.length<4){ z.innerHTML='<p class="st-vacio">El quiz necesita al menos 4 notas con tema y contenido. Llevas '+src.length+'.</p>'; return; }
+    const pool=mazo().filter(n=>(n.tema||'').trim()&&(n.cuerpo||'').trim());
+    qzActual=pool[0]||src[0];
+    const distract=src.filter(n=>n.id!==qzActual.id).sort(()=>Math.random()-.5).slice(0,3);
+    const opts=[qzActual,...distract].sort(()=>Math.random()-.5);
+    qzBloqueado=false;
+    let frag=(qzActual.cuerpo||'').trim();
+    if(frag.length>420) frag=frag.slice(0,420)+'…';
+    z.innerHTML=
+      '<div class="quiz-score"><span>Aciertos: <span id="qzS">'+qzOk+'/'+qzTot+'</span></span><span>🔥 Racha: <span id="qzR">'+qzRacha+'</span></span></div>'+
+      '<p style="margin:0 0 8px;font-weight:700;color:var(--label)">¿A qué tema pertenece este contenido?</p>'+
+      '<div class="quiz-preg">'+esc(frag)+'</div>'+
+      '<div class="quiz-opts">'+opts.map(o=>'<button data-q="'+o.id+'">'+esc(o.tema)+'</button>').join('')+'</div>'+
+      '<button class="btn-s" id="qzSig" style="display:none">Siguiente →</button>';
+    z.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{
+      if(qzBloqueado) return; qzBloqueado=true; qzTot++;
+      const bien=b.dataset.q===qzActual.id;
+      if(bien){ qzOk++; qzRacha++; b.classList.add('bien'); }
+      else{ qzRacha=0; b.classList.add('mal'); z.querySelector('[data-q="'+qzActual.id+'"]').classList.add('bien'); }
+      calificar(qzActual,bien);
+      el('qzS').textContent=qzOk+'/'+qzTot; el('qzR').textContent=qzRacha;
+      el('qzSig').style.display='inline-block';
+    });
+    el('qzSig').onclick=qzNueva;
+    claudeNota(qzActual);
+  }
+
+  /* ============ Enlace directo con Claude ============ */
+  function abrirClaude(prompt){
+    window.open('https://claude.ai/new?q='+encodeURIComponent(prompt.slice(0,6000)),'_blank');
+  }
+  function claudeNota(n){
+    el('clExplica').onclick=()=>abrirClaude(
+      'Actúa como mi coach de la certificación de cobranza de Banco Azteca (campaña TKM). Explícame de forma sencilla, con ejemplos de llamada real, este tema de mis notas de capacitación:\n\nTEMA: '+(n.tema||'')+
+      '\n\nCONTENIDO DE MI NOTA:\n'+String(n.cuerpo||'').slice(0,3500)+
+      '\n\nAl final hazme 3 preguntas para comprobar que lo entendí, una por una.');
+  }
+  el('clExamen').onclick=()=>{
+    const temas=notas.map(n=>(n.tema||'').trim()).filter(Boolean).slice(0,60);
+    abrirClaude('Actúa como evaluador de la certificación de cobranza de Banco Azteca (campaña TKM). Hazme un examen de 10 preguntas de opción múltiple, UNA POR UNA (espera mi respuesta antes de la siguiente). Los temas de mi capacitación son:\n- '+temas.join('\n- ')+'\n\nAl final dame mi calificación y qué temas repasar.');
+  };
+  el('clCaso').onclick=()=>{
+    const temas=notas.map(n=>(n.tema||'').trim()).filter(Boolean).slice(0,40);
+    abrirClaude('Vamos a hacer un simulacro de llamada de cobranza de Banco Azteca. TÚ eres un cliente deudor con objeciones reales (no tengo dinero, ya pagué, no me hablen, etc.) y YO soy el gestor. Mantente en personaje: responde solo como el cliente, una intervención a la vez, y déjame negociar la promesa de pago. Cuando yo escriba FIN, sal del personaje y evalúa mi manejo de la llamada (saludo, negociación, objeciones, cierre) considerando estos temas de mi capacitación: '+temas.join(', ')+'.');
+  };
+
+  /* Botón Claude por nota en la lista */
+  window.claudeDesdeNota=function(id){
+    const n=notas.find(x=>x.id===id); if(!n) return;
+    abrirClaude('Actúa como mi coach de la certificación de cobranza de Banco Azteca (TKM). Sobre esta nota de mi capacitación:\n\nTEMA: '+(n.tema||'')+'\nCONTENIDO:\n'+String(n.cuerpo||'').slice(0,3500)+'\n\n1) Explícamela sencillo con un ejemplo de llamada. 2) Dime qué es lo más probable que me pregunten de esto en la certificación. 3) Hazme 2 preguntas de práctica.');
+  };
+})();
+
 </script>
 </body>
 </html>
