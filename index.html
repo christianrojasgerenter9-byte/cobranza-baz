@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <title>Registro de Notas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -126,8 +126,73 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:0 16px 24px}
 .btn-claude.mini{padding:5px 12px;font-size:13px;font-weight:500;border-radius:8px}
 .st-vacio{color:var(--muted);font-size:14px;padding:14px 0;text-align:center}
 
+
+/* ============ CONSOLA DE CALIDAD — capa visual ============ */
+:root{ --ok:#2EBD6B; --warn:#F5B942; --bad:#E5484D; --mono:'IBM Plex Mono',monospace }
+[data-theme="dark"]{
+  --bg:#0E1319; --card:#151C25; --input:#1B242F; --line:#243040; --line2:#2E3D50;
+  --header:#0A0F15; --text:#E9EDF2; --muted:#7C8794; --muted2:#A6B0BC; --label:#C4CDD8; --dark-btn:#243040;
+}
+body{background:
+  radial-gradient(900px 420px at 88% -10%, rgba(240,98,27,.12), transparent 60%),
+  radial-gradient(700px 380px at -10% 110%, rgba(46,189,107,.07), transparent 60%),
+  var(--bg)}
+header.top{border-bottom:1px solid var(--line)}
+.logo{box-shadow:0 0 18px rgba(240,98,27,.5)}
+
+/* Marcador de preparación */
+.score{margin-left:auto;text-align:right;min-width:120px}
+.score-top{display:flex;align-items:baseline;justify-content:flex-end;gap:7px}
+.score-pct{font-family:var(--mono);font-weight:600;font-size:22px;color:#F0621B}
+.score-lbl{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--header-sub);font-weight:700}
+.score-bar{display:flex;gap:3px;justify-content:flex-end;margin-top:5px}
+.score-bar i{width:9px;height:6px;border-radius:2px;background:rgba(255,255,255,.14)}
+.score-bar i.on{background:linear-gradient(135deg,#F0621B,#C74A0E);box-shadow:0 0 6px rgba(240,98,27,.6)}
+
+/* Notas como tarjetas con señal */
+ul.lista{display:flex;flex-direction:column;gap:12px}
+.nota{display:flex;gap:13px;padding:15px;border:1px solid var(--line);border-radius:12px;background:var(--input);transition:transform .16s,border-color .16s,box-shadow .16s}
+.nota:first-child{border-top:1px solid var(--line)}
+.nota:hover{transform:translateY(-2px);border-color:#F0621B;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.nota-body{flex:1;min-width:0}
+.nota-tema{font-family:'Barlow Condensed',sans-serif;font-size:19px;text-transform:uppercase;letter-spacing:.5px}
+.nota-fecha{font-family:var(--mono);font-size:11px}
+
+/* Barras de señal 📶 = dominio */
+.sig{display:flex;align-items:flex-end;gap:3px;height:26px;flex:none;padding-top:2px}
+.sig i{width:6px;border-radius:2px;background:var(--line2)}
+.sig i:nth-child(1){height:9px}.sig i:nth-child(2){height:16px}.sig i:nth-child(3){height:24px}
+.nv-bajo .sig i:nth-child(1){background:var(--bad);box-shadow:0 0 6px rgba(229,72,77,.55)}
+.nv-medio .sig i:nth-child(-n+2){background:var(--warn);box-shadow:0 0 6px rgba(245,185,66,.45)}
+.nv-alto .sig i{background:var(--ok);box-shadow:0 0 6px rgba(46,189,107,.5)}
+.nv-bajo{border-left:3px solid var(--bad)}
+.nv-medio{border-left:3px solid var(--warn)}
+.nv-alto{border-left:3px solid var(--ok)}
+.nv-nuevo{border-left:3px solid var(--line2)}
+
+/* Chips de estudio con semántica de color */
+.st-chip .n{font-family:var(--mono);font-weight:600}
+#stDom{color:var(--ok)} #stRep{color:var(--bad)}
+.quiz-score{font-family:var(--mono);font-size:13px}
+#qzR{color:#F0621B}
+
+/* Feedback del quiz: acierto late, error tiembla */
+@keyframes pulsoOk{0%{transform:scale(1)}45%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes tiembla{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.quiz-opts button.bien{animation:pulsoOk .45s ease}
+.quiz-opts button.mal{animation:tiembla .35s ease}
+
+/* Contadores y fechas en mono */
+.cont,.nota-fecha,.flash-nav .prog{font-family:var(--mono)}
+
+@media(max-width:560px){ .score{display:none} }
+@media(prefers-reduced-motion:reduce){
+  .nota,.flash{transition:none}
+  .quiz-opts button.bien,.quiz-opts button.mal{animation:none}
+}
+
 </style>
-<script>try{var _tm=localStorage.getItem('registro-tema');if(_tm)document.documentElement.setAttribute('data-theme',_tm);}catch(e){}</script>
+<script>try{var _tm=localStorage.getItem('registro-tema')||'dark';document.documentElement.setAttribute('data-theme',_tm);}catch(e){document.documentElement.setAttribute('data-theme','dark');}</script>
 </head>
 <body>
 
@@ -165,7 +230,11 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:0 16px 24px}
         <h1>Registro de Notas</h1>
         <p class="sub" id="userSub">Tus notas</p>
       </div>
-      <button class="out" id="themeBtn" title="Cambiar tema" style="margin-left:auto">🌙</button>
+      <div class="score" id="scoreBox">
+        <div class="score-top"><span class="score-pct" id="scorePct">0%</span><span class="score-lbl">Preparación</span></div>
+        <div class="score-bar" id="scoreBar"></div>
+      </div>
+      <button class="out" id="themeBtn" title="Cambiar tema" style="margin-left:10px">🌙</button>
       <button class="out" id="logout" style="margin-left:8px">Cerrar sesión</button>
     </div>
   </header>
@@ -307,10 +376,13 @@ function renderLista(){
   lst.forEach(n=>{
     const li=document.createElement('li'); li.className='nota';
     const imgs=(n.imagenes||[]).map((s,i)=>'<img src="'+s+'" data-img="'+i+'">').join('');
-    li.innerHTML='<div class="nota-top"><span class="nota-tema">'+(esc(n.tema)||'(sin tema)')+'</span><span class="nota-fecha">'+fecha(n.creado)+'</span></div>'+
+    const nv=nivelNota(n);
+    li.className='nota nv-'+nv;
+    li.innerHTML='<div class="sig" title="'+({alto:'Dominada',medio:'En proceso',bajo:'Crítica: repásala',nuevo:'Sin estudiar'})[nv]+'"><i></i><i></i><i></i></div>'+
+      '<div class="nota-body"><div class="nota-top"><span class="nota-tema">'+(esc(n.tema)||'(sin tema)')+'</span><span class="nota-fecha">'+fecha(n.creado)+'</span></div>'+
       (n.cuerpo?'<p class="nota-cuerpo">'+esc(n.cuerpo)+'</p>':'')+
       (imgs?'<div class="nota-imgs">'+imgs+'</div>':'')+
-      '<div class="nota-acc"><button class="btn-mini" data-edit="'+n.id+'">Editar</button><button class="btn-mini" data-del="'+n.id+'" style="color:#B3261E;border-color:#B3261E">Borrar</button><button class="btn-claude mini" data-cl="'+n.id+'">🤖 Claude</button></div>';
+      '<div class="nota-acc"><button class="btn-mini" data-edit="'+n.id+'">Editar</button><button class="btn-mini" data-del="'+n.id+'" style="color:#E5484D;border-color:#E5484D">Borrar</button><button class="btn-claude mini" data-cl="'+n.id+'">🤖 Claude</button></div></div>';
     li.querySelectorAll('[data-img]').forEach(im=>im.onclick=()=>verImg(n.imagenes[+im.dataset.img]));
     li.querySelector('[data-edit]').onclick=()=>editar(n.id);
     li.querySelector('[data-del]').onclick=()=>borrar(n.id);
@@ -318,6 +390,26 @@ function renderLista(){
     ul.appendChild(li);
   });
   box.innerHTML=''; box.appendChild(ul);
+  renderScore();
+}
+
+/* ---- Nivel de dominio y marcador de preparación ---- */
+function nivelNota(n){
+  const d=n.estudio||{ok:0,fail:0};
+  if(d.ok>=3 && d.ok>d.fail) return 'alto';
+  if(d.ok+d.fail===0) return 'nuevo';
+  if(d.fail>d.ok) return 'bajo';
+  return 'medio';
+}
+function renderScore(){
+  const src=notas.filter(n=>(n.tema||'').trim()||(n.cuerpo||'').trim());
+  const dom=src.filter(n=>nivelNota(n)==='alto').length;
+  const pct=src.length?Math.round(dom/src.length*100):0;
+  const box=document.getElementById('scoreBox'); if(!box) return;
+  document.getElementById('scorePct').textContent=pct+'%';
+  const bar=document.getElementById('scoreBar');
+  const llenos=Math.round(pct/10);
+  bar.innerHTML=Array.from({length:10},(_,i)=>'<i class="'+(i<llenos?'on':'')+'"></i>').join('');
 }
 
 /* ============ Acciones ============ */
@@ -439,6 +531,7 @@ if(FB_ON){
     el('stTotal').textContent=src.length;
     el('stDom').textContent=src.filter(esDominada).length;
     el('stRep').textContent=src.filter(n=>dom(n).fail>dom(n).ok).length;
+    try{ renderScore(); }catch(e){}
   }
 
   /* --- Modos --- */
